@@ -12,4 +12,8 @@ fun main() {
     response.data.forEach {
         println("Koin: ${it.name}, Saldo: ${it.balance}")
     }
+
+    val txRepo = WalletRepository<Transaction>()
+    txRepo.add(Transaction("TX1001", 0.5))
+    txRepo.add(Transaction("TX1002", 2.0))
 }
