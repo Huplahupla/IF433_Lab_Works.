@@ -16,4 +16,6 @@ fun main() {
     val txRepo = WalletRepository<Transaction>()
     txRepo.add(Transaction("TX1001", 0.5))
     txRepo.add(Transaction("TX1002", 2.0))
+
+    println("\nSemua data arsitektur crypto generik berhasil diuji tanpa error type-casting!")
 }
