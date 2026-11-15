@@ -1,7 +1,9 @@
 package oop_nim_albert.week10
 
 import oop_132692_AlbertFeliciano.kt.week10.Box
+import oop_132692_AlbertFeliciano.kt.week10.MathBox
 import oop_132692_AlbertFeliciano.kt.week10.PairBox
+import oop_132692_AlbertFeliciano.kt.week10.getMax
 
 fun main() {
     println("=== TEST GENERIC CLASS ===")
@@ -18,4 +20,9 @@ fun main() {
     printData(3.14)
     val result = processData("Stable Coin")
     println("Hasil proses: $result")
+
+    println("\n=== TEST CONSTRAINTS ===")
+    val math = MathBox(10.5, 20)
+    println("Total: ${math.sum()}")
+    println("Terbesar: ${getMax(45, 90)}")
 }
