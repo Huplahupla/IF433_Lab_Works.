@@ -29,5 +29,10 @@ fun main() {
     searchResult?.let {
         println(it.diagnose())
     }
+    println("\n=== RINGKASAN SMART HOME ===")
+    with(homeDevices) {
+        println("Total perangkat terdaftar: ${this.size}")
+    }
+
 
 }
