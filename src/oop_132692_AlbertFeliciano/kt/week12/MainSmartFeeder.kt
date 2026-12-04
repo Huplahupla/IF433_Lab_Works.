@@ -19,4 +19,14 @@ fun main() {
     } finally {
         println("Siklus pengecekan dispenser pagi selesai.")
     }
+
+    // Jadwal Makan 2: Eksekusi dengan runCatching
+    val afternoonResult = runCatching {
+        dispenseKibble(
+            requestedGram = 30,
+            availableGram = 1000,
+            isJammed = false
+        )
+    }
+    println("Status jadwal makan sore: $afternoonResult")
 }
