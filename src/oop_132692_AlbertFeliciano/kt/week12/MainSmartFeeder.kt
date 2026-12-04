@@ -20,13 +20,15 @@ fun main() {
         println("Siklus pengecekan dispenser pagi selesai.")
     }
 
-    // Jadwal Makan 2: Eksekusi dengan runCatching
-    val afternoonResult = runCatching {
+    // Jadwal Makan 2: Eksekusi dengan runCatching & onSuccess
+    runCatching {
         dispenseKibble(
             requestedGram = 30,
             availableGram = 1000,
             isJammed = false
         )
+    }.onSuccess { newStock ->
+        currentKibbleStock = newStock
+        println("Makan sore sukses! Sisa stok kibble: $currentKibbleStock gr")
     }
-    println("Status jadwal makan sore: $afternoonResult")
 }
