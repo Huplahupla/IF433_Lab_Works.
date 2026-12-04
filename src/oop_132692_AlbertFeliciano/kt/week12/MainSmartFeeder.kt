@@ -3,7 +3,7 @@ package oop_132692_AlbertFeliciano.week12
 fun main() {
     var currentKibbleStock = 50
 
-    // Jadwal Makan 1: Eksekusi dengan Multiple Catch
+    // Jadwal Makan 1: Eksekusi dengan Multiple Catch & Finally
     try {
         currentKibbleStock = dispenseKibble(
             requestedGram = 80,
@@ -16,5 +16,7 @@ fun main() {
         println("Peringatan Stok: ${e.message}")
     } catch (e: Exception) {
         println("Error Umum: ${e.message}")
+    } finally {
+        println("Siklus pengecekan dispenser pagi selesai.")
     }
 }
