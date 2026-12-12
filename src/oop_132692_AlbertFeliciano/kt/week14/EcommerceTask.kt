@@ -1,23 +1,47 @@
 package oop_132692_AlbertFeliciano.kt.week14
 
 import java.io.File
+import java.io.FileWriter
+import java.io.PrintWriter
 
-class BadOrderProcessor {
-    // VIOLATION: Hardcoded File I/O (DIP), Melakukan kalkulasi + I/O + Notifikasi sekaligus
-    private val file = File("orders.csv")
+// --- SRP & DIP: Abstraksi & Implementasi Storage ---
+interface OrderRepository {
+    fun saveOrder(itemName: String, finalPrice: Double, customerType: String)
+}
 
+class CsvOrderRepository(private val filePath: String = "orders.csv") : OrderRepository {
+    override fun saveOrder(itemName: String, finalPrice: Double, customerType: String) {
+        PrintWriter(FileWriter(File(filePath), true)).use { writer ->
+            writer.println("$itemName,$finalPrice,$customerType")
+        }
+    }
+}
+
+// --- SRP & DIP: Abstraksi & Implementasi Notifikasi ---
+interface NotificationService {
+    fun sendNotification(message: String)
+}
+
+class EmailNotifier : NotificationService {
+    override fun sendNotification(message: String) {
+        println("Email terkirim: $message")
+    }
+}
+
+// --- Core Business Logic ---
+class SafeOrderProcessor(
+    private val repo: OrderRepository,
+    private val notifier: NotificationService
+) {
     fun processOrder(itemName: String, basePrice: Double, customerType: String) {
-        // VIOLATION: Kaku jika ada tipe customer/diskon baru di masa depan (OCP)
         val finalPrice = when (customerType) {
             "REGULAR" -> basePrice
-            "VIP" -> basePrice * 0.90 // Diskon 10%
+            "VIP" -> basePrice * 0.90
             else -> basePrice
         }
 
         println("Memproses pesanan $itemName seharga $finalPrice")
-        // VIOLATION SRP/DIP: Menulis file langsung di class bisnis
-        file.appendText("$itemName, $finalPrice, $customerType\n")
-        // VIOLATION SRP/DIP: Notifikasi terikat kuat dengan sistem order
-        println("Email terkirim: Pesanan $itemName Anda telah dikonfirmasi!")
+        repo.saveOrder(itemName, finalPrice, customerType)
+        notifier.sendNotification("Pesanan $itemName Anda telah dikonfirmasi!")
     }
 }
